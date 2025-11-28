@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Painel de Animações</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Painel de Animações</h1>
+    <p class="subtitle">Clique nos botões para ver as animações em ação!</p>
+
+    <div class="stage">
+      <div id="box" class="box"></div>
+    </div>
+
+    <div class="controls">
+      <button data-animation="pulse">Pulsar</button>
+      <button data-animation="rotate">Girar</button>
+      <button data-animation="jump">Pular</button>
+      <button data-animation="color">Mudar de Cor</button>
+      <button data-animation="none" class="btn-stop">Parar</button>
+    </div>
+
+    <div class="speed-control">
+      <label for="speedRange">Velocidade da animação:</label>
+      <input type="range" id="speedRange" min="0.5" max="3" step="0.1" value="1">
+      <span id="speedValue">1x</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

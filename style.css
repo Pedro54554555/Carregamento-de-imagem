@@ -1,0 +1,189 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #22839b, #8f1ba7);
+  color: #f9fafb;
+}
+
+.container {
+  max-width: 900px;
+  width: 100%;
+  padding: 24px;
+  border-radius: 20px;
+  background: rgba(94, 245, 245, 0.9);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #21242b;
+  margin-bottom: 16px;
+}
+
+.stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  margin-bottom: 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffffff, #ffc8ff);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.box {
+  width: 120px;
+  height: 120px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+  
+  /* tempo base controlado por variável */
+  --speed: 1s;
+  animation-duration: var(--speed);
+}
+
+/* Estados de animação (usados pelas classes no JS) */
+
+.box.pulse {
+  animation-name: pulseAnim;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+.box.rotate {
+  animation-name: rotateAnim;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+.box.jump {
+  animation-name: jumpAnim;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-out;
+}
+
+.box.color {
+  animation-name: colorAnim;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+/* Keyframes */
+
+@keyframes pulseAnim {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.5);
+  }
+}
+
+@keyframes rotateAnim {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes jumpAnim {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-60px);
+  }
+  60% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes colorAnim {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    filter: hue-rotate(180deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* Controles */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.controls button {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  background: #1d4ed8;
+  color: #e5e7eb;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.controls button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(37, 99, 235, 0.4);
+  background: #2563eb;
+}
+
+.controls button:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: none;
+}
+
+.controls .btn-stop {
+  background: #b91c1c;
+}
+
+.controls .btn-stop:hover {
+  background: #dc2626;
+}
+
+/* Controle de velocidade */
+
+.speed-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: #e5e7eb;
+}
+
+#speedRange {
+  width: 180px;
+}
+
+#speedValue {
+  font-weight: 600;
+}
